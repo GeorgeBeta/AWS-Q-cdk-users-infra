@@ -1,0 +1,168 @@
+# Contexto del Proyecto - AWS CDK
+
+## 1. Información General del Proyecto
+Esta aplicación administra los usuarios que acceden a una aplicación. Esta parte de la aplicación corresponde con la definición de la infraestructura. La aplicación será Serverless y su infraestructura se va a definir empleando AWS CDK.
+
+### Nombre del Proyecto
+cdk-users-infra
+
+### Descripción
+Este proyecto será el punto de partida para todos los proyectos próximos. Este proyecto es una App (serverless) desarrollada con CDK y se gestionará un sistema de usuarios almacenados y administrados por AWS Cognito. La aplicación contará con el servicio de AWS API Gateway y la idea es disponer de varios “endpoints” para administrar los usuarios. Se deberán definir rutas para gestionar las altas, las bajas y la modificación de usuarios. La aplicación que necesito construir será una aplicación que gestionará los usuarios que pueden acceder a la misma. Los usuarios podrán asignarse uno de estos tres roles: 
+‘SuperAdmin’: Gestión completa (altas, bajas, y modificaciones) de usuarios con rol ‘Admin’ y ‘User’. Se crearán manualmente en Amazon Cognito. Hay un caso especial, de ‘SuperAdmin’ que deberá ser dado de alta al principio durante el Setup de la infraestructura. Sus valores son (host y el password será ‘Carla470998’)
+‘Admin’: Gestión limitada, podrá gestionar las altas, bajas y modificaciones solo de los usuarios ‘User’.
+‘User’. No podrá gestionar ningún usuario, sólo el acceso a su propio perfil/datos
+ Esta aplicación tiene vocación de ser tan solo un esqueleto de para a partir de aquí construir aplicaciones futuras.
+
+### Objetivos
+- El objetivo es crear estos endpoints:
+- Alta de usuario:	POST		/prod/usuarios
+  Con un Body:
+	{
+		“Nombre”: 	<nombre de usuario>,
+		“Email”: 	<correo electrónico>,
+		“Rol”:		<rol de usuario: SuperAdmin, Admin, User>,
+		“Phone”:	<teléfono>
+}
+- Baja de usuario:	DEL		/prod/usuarios/{UserId}
+- Modificación usuar.: PATCH		/prod/usuarios/{UserId}
+- Visualizar usuarios:	GET		/prod/usuarios/{UserId}
+
+## 2. Arquitectura y Servicios AWS
+La infraestructura se creará con AWS CDK. Se utilizarán los servicios de AWS:
+AWS API Gateway
+AWS Lambda
+AWS Cognito
+
+En el frontend, en un futuro se utilizará Astro y React. Por lo que es recomendable tenerlo en cuenta para facilitar la implementación futura.
+
+### Servicios AWS Utilizados
+- **Compute**: Lambda
+- **Storage**: Los usuarios se guardarán en AWS Cognito
+- **Database**: ninguna
+- **Networking**: ninguna
+- **Security**: En el futuro usará JSON WEB TOKEN. AHORA NO
+- **Monitoring**: ninguno
+
+### Diagrama de Arquitectura
+```
+Descripción textual de la arquitectura o referencia a diagrama]
+```
+
+## 3. Estructura del Proyecto CDK
+
+### Lenguaje de Programación
+TypeScript
+
+### Versión de CDK
+2.1031.1 (build a560d1e)
+
+### Stacks Definidos
+- **Stack 1**: backend-stacks.ts. Aquí está el núcleo del backend. Incluye la definición de la función Lambda (‘UsrCognitoCdkBackendFunction’) que gestionará los métodos ‘httpMethod’ (GET, POST, DELETE y PATCH) y del AWS API Gategway (‘UsrCognitoCdkAPIGatway’)
+- **Stack 2**: cognito-stack.ts. Para su uso con AWS Cognito. Aquí se codificarán las funciones de altas, bajas, visualización y modificación de usuarios. 
+
+### Estructura de Directorios
+cdk-users-infra/
+│   └── mgmt-users-infra.ts
+│
+├── lib/
+│   └── backend-stack.ts
+│   └── cognito.ts
+│
+└── lambdas/
+    └── usuarios.ts
+
+
+## 4. Configuración y Variables
+
+### Entornos
+
+### Variables de Entorno Requeridas
+```bash
+CDK_DEFAULT_ACCOUNT=970547341504
+CDK_DEFAULT_REGION=us-east-1
+ENVIRONMENT=dev
+
+### Parámetros de Configuración
+
+## 5. Recursos Específicos
+
+### Networking
+
+### Compute Resourc- **Instance Types**: [t3.micro, etc.]
+
+### Storage
+
+## 6. Seguridad y Compliance
+
+### IAM Roles y Políticas
+
+### Encryption
+
+### Compliance Requirements
+
+## 7. Deployment y CI/CD
+
+### Pipeline de Deployment
+
+### Comandos CDK Principales
+```bash
+# Síntesis
+cdk synth
+
+# Deployment
+npm build
+$env:AWS_PROFILE = "serverless_framework
+cdk deploy --all
+
+# Destroy
+cdk destroy --all
+```
+
+### Dependencias Externas
+
+## 8. Monitoreo y Logging
+
+### CloudWatch Metrics
+
+### Alarms y Notifications
+
+### Logging Strategy
+
+## 9. Costos y Optimización
+
+### Estimación de Costos
+
+### Estrategias de Optimización
+
+## 10. Troubleshooting y FAQ
+
+### Problemas Comunes
+
+### Comandos Útiles
+```bash
+# Verificar diferencias
+cdk diff
+
+# Listar stacks
+cdk list
+
+# Ver metadata
+cdk metadata
+```
+
+## 11. Contactos y Referencias
+
+### Team Contacts
+- **Tech Lead**: Jorge Hernández
+- **DevOps**: Jorge Hernández
+
+### Referencias Útiles
+- [Documentación AWS CDK](https://docs.aws.amazon.com/cdk/)
+- [Best Practices](https://docs.aws.amazon.com/cdk/v2/guide/best-practices.html)
+
+---
+
+**Última actualización**: [13/01/2026]
+**Versión del documento**: [1.0]
+
+
